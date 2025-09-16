@@ -7,7 +7,7 @@ import { RouterProvider } from "react-router-dom";
 
 const router = createBrowserRouter(routes);
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RouterProvider router={router} />
   </StrictMode>,
