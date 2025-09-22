@@ -24,7 +24,7 @@ describe("NavBar", ()=>{
   it("clicking on the cart leads to the '/cart' path", async() => {
     const memoryRouter = createMemoryRouter(routes);
     const user = userEvent.setup();
-    vi.mock("../src/App.jsx", () => import("./__mocks__/AppWithEmptyCart"));
+    vi.mock("../src/App.tsx", () => import("./__mocks__/AppWithEmptyCart"));
 
     render(
       <RouterProvider router={memoryRouter} />
