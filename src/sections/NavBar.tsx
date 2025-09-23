@@ -1,10 +1,10 @@
 import styles from "./NavBar.module.css"
 import { Link } from "react-router-dom";
 import calculateQuantityCartItems from "../helpers/calculateQuantityCartItems";
-import type { ProductType } from "../types/productType";
+import type { selectedProductsTypes } from "../types/selectedProductsType";
 
 type NavBarProps = {
-  selectedProducts: (ProductType & { quantity: number })[]
+  selectedProducts: selectedProductsTypes
 }
 
 function NavBar({selectedProducts}: NavBarProps) {

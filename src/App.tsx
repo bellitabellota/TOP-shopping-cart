@@ -6,9 +6,10 @@ import { Outlet } from "react-router-dom";
 
 import type { ProductType } from "./types/productType";
 import type { OutletContextType } from "./types/OutletContextType";
+import type { selectedProductsTypes } from "./types/selectedProductsType";
 
 function App() {
-  const [selectedProducts, setSelectedProducts] = useState<(ProductType & { quantity: number })[]>([]);
+  const [selectedProducts, setSelectedProducts] = useState<selectedProductsTypes>([]);
 
   const addProductToCart = (product: ProductType) => {
     const productCard = document.querySelector(`[data-product-id="${product.id}"]`);
