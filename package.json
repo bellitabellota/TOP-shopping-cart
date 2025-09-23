@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "check": "tsc -p tsconfig.app.json --noEmit",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
