@@ -7,8 +7,9 @@ function Home() {
   const [products, addProductToCart] = useOutletContext<OutletContextType>();
 
   const productCards = products.map((product) => {
-    const onChangeHandler = (e) => {
-      const inputField = document.querySelector("input:focus");
+    const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const inputField = document.querySelector<HTMLInputElement>("input:focus");
+      if (!inputField) return;
       inputField.value = e.target.value;
     }
 
