@@ -3,7 +3,9 @@ import useFakeStoreAPI from "./helpers/useFakeStoreAPI";
 import { useState } from "react";
 import NavBar from "./sections/NavBar";
 import { Outlet } from "react-router-dom";
+
 import type { ProductType } from "./types/productType";
+import type { OutletContextType } from "./types/OutletContextType";
 
 function App() {
   const [selectedProducts, setSelectedProducts] = useState<(ProductType & { quantity: number })[]>([]);
@@ -38,7 +40,7 @@ function App() {
   return (
     <>
       <NavBar selectedProducts={selectedProducts} />
-      <Outlet context={[products, addProductToCart, selectedProducts]}/>
+      <Outlet context={[products, addProductToCart, selectedProducts] satisfies OutletContextType}/>
     </>
   )
 }

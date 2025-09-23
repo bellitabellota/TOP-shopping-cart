@@ -1,8 +1,10 @@
 import styles from "./Cart.module.css";
 import { useOutletContext } from "react-router-dom";
 
+import type { OutletContextType } from "../types/OutletContextType";
+
 function Cart() {
-  const [, , selectedProducts] = useOutletContext();
+  const [, , selectedProducts] = useOutletContext<OutletContextType>();
 
   const selectedProductsElements = selectedProducts.map((selectedProduct) =>{
     return(

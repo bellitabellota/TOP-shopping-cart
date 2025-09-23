@@ -1,9 +1,10 @@
 import styles from "./Home.module.css"
 import { useOutletContext } from "react-router-dom";
 
+import type { OutletContextType } from "../types/OutletContextType";
 
 function Home() {
-  const [products, addProductToCart] = useOutletContext();
+  const [products, addProductToCart] = useOutletContext<OutletContextType>();
 
   const productCards = products.map((product) => {
     const onChangeHandler = (e) => {
