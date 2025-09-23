@@ -1,20 +1,23 @@
 
-
 import useFakeStoreAPI from "./helpers/useFakeStoreAPI";
 import { useState } from "react";
 import NavBar from "./sections/NavBar";
 import { Outlet } from "react-router-dom";
+import type { ProductType } from "./types/productType";
 
 function App() {
-  const [selectedProducts, setSelectedProducts] = useState([]);
+  const [selectedProducts, setSelectedProducts] = useState<(ProductType & { quantity: number })[]>([]);
 
-  const addProductToCart = (product) => {
+  const addProductToCart = (product: ProductType) => {
     const productCard = document.querySelector(`[data-product-id="${product.id}"]`);
-    const inputField = productCard.querySelector("input[type='number']");
+    if (!productCard) return;
+    const inputField = productCard.querySelector<HTMLInputElement>("input[type='number']");
+    if (!inputField) return;
     const quantityToAdd = Number(inputField.value);
 
     setSelectedProducts(prevProducts => {
       const index = prevProducts.findIndex((selectedProduct) =>  selectedProduct.id === product.id);
+
       const selectedProductsNew = prevProducts.map(product => ({...product}));
 
       if(index === -1) {
@@ -37,7 +40,6 @@ function App() {
       <NavBar selectedProducts={selectedProducts} />
       <Outlet context={[products, addProductToCart, selectedProducts]}/>
     </>
-
   )
 }
 
