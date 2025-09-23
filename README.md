@@ -1,3 +1,5 @@
+Update September 2024: This project was revisited migrating it to TypeScript to get first hands-on practice with TypeScript.
+
 # Shopping Cart
 
 This React project is my implementation of TOP's [Shopping Card Project](https://www.theodinproject.com/lessons/react-new-shopping-cart).
