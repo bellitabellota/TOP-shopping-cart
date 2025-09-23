@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
+import type { ProductType } from "../types/productType";
+import type { ErrorType } from "../types/errorType";
 
 const useFakeStoreAPI = () => {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState(null);
+  const [products, setProducts] = useState<ProductType[]>([]);
+  const [error, setError] = useState<ErrorType | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -11,8 +13,9 @@ const useFakeStoreAPI = () => {
       if(!response.ok) {
         throw new Error("server error")
       }
-      return response.json()})
-    .then(data => {
+      return response.json() as Promise<ProductType[]>
+    })
+    .then((data) => {
       setProducts(data)}
     )
     .catch(error => {
