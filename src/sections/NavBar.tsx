@@ -1,8 +1,13 @@
 import styles from "./NavBar.module.css"
 import { Link } from "react-router-dom";
 import calculateQuantityCartItems from "../helpers/calculateQuantityCartItems";
+import type { ProductType } from "../types/productType";
 
-function NavBar({selectedProducts}) {
+type NavBarProps = {
+  selectedProducts: (ProductType & { quantity: number })[]
+}
+
+function NavBar({selectedProducts}: NavBarProps) {
   return(
     <nav>
       <p className={styles.siteName}>Live In Style</p>
